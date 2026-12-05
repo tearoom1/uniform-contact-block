@@ -1,3 +1,10 @@
+## [3.6.0](https://github.com/tearoom1/uniform-contact-block/compare/v3.5.0...v3.6.0) (2026-12-05)
+
+
+### Features
+
+* choose the captcha with the option `captcha`: image, ALTCHA or none ([43df875](https://github.com/tearoom1/uniform-contact-block/commit/43df87567f9ba853a4ac7b2062e0d676caa00d5c))
+
 ## [3.5.0](https://github.com/tearoom1/uniform-contact-block/compare/v3.4.1...v3.5.0) (2026-11-25)
 
 
@@ -35,11 +42,4 @@
 ### Bug Fixes
 
 * make email escaping configurable ([0f36d0b](https://github.com/tearoom1/uniform-contact-block/commit/0f36d0b1a6989dce5621f25c98dbcee60b4d2124))
-
-## [3.3.1](https://github.com/tearoom1/uniform-contact-block/compare/v3.3.0...v3.3.1) (2026-04-30)
-
-
-### Bug Fixes
-
-* allow names with spaces ([7148fca](https://github.com/tearoom1/uniform-contact-block/commit/7148fca7576635b6c632c46e98a47899e5da7305))
 
