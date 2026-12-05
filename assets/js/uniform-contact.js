@@ -27,8 +27,9 @@ function contactForm(block) {
 
   const captchaUrl = form.dataset.captchaUrl || '/uniform-contact-captcha';
 
+  // Only the image captcha has a reload button
   const reloadButton = form.querySelector('.uniform-contact__captcha-reload');
-  reloadButton.addEventListener('click', function (e) {
+  reloadButton?.addEventListener('click', function (e) {
     e.preventDefault();
     const captcha = form.querySelector('.uniform-contact__captcha-image');
     fetch(captchaUrl).then(function (response) {
@@ -37,6 +38,13 @@ function contactForm(block) {
       captcha.innerHTML = text;
     });
   });
+
+  const resetAltcha = function () {
+    const widget = form.querySelector('altcha-widget');
+    if (widget && typeof widget.reset === 'function') {
+      widget.reset();
+    }
+  };
 
   // Remove all error messages
   const clearAllErrorMessages = function() {
@@ -56,6 +64,9 @@ function contactForm(block) {
     // Clear any existing error messages first
     clearAllErrorMessages();
 
+    // A solved ALTCHA counts once: every failed attempt needs a new check
+    resetAltcha();
+
     const generalErrors = [];
 
     for (const key in response) {
@@ -66,6 +77,18 @@ function contactForm(block) {
       if (response.hasOwnProperty("exception")) {
         generalErrors.push(responseValue);
         continue;
+      }
+
+      // The ALTCHA widget: message below the widget, a new check for the next attempt
+      if (key === 'altcha') {
+        const altchaBlock = form.querySelector('.uniform-contact__captcha--altcha');
+        if (altchaBlock) {
+          const errorDiv = document.createElement('div');
+          errorDiv.className = 'uniform-contact__error-message uniform-contact__error-message--captcha';
+          errorDiv.innerHTML = responseValue instanceof Array ? responseValue.join('<br>') : responseValue;
+          altchaBlock.appendChild(errorDiv);
+          continue;
+        }
       }
 
       if (fields.hasOwnProperty(key)) {
@@ -168,17 +191,20 @@ function contactForm(block) {
       form.querySelectorAll('.uniform-contact__input').forEach(function (input) {
         input.value = '';
       });
-      const captchaInput = form.querySelector('.uniform-contact__captcha-input');
-      captchaInput.value = '';
+      resetAltcha();
 
-      // reload the captcha
+      // reload the image captcha
+      const captchaInput = form.querySelector('.uniform-contact__captcha-input');
       const captcha = form.querySelector('.uniform-contact__captcha-image');
 
-      fetch(captchaUrl).then(function (response) {
-        return response.text();
-      }).then(function (text) {
-        captcha.innerHTML = text;
-      });
+      if (captchaInput && captcha) {
+        captchaInput.value = '';
+        fetch(captchaUrl).then(function (response) {
+          return response.text();
+        }).then(function (text) {
+          captcha.innerHTML = text;
+        });
+      }
     } else {
       handleError(response);
     }

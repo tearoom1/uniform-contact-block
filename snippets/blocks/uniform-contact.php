@@ -12,6 +12,7 @@ $lang = $kirby->multilang() ? $kirby->language()?->code() : null;
 $actionUrl = url(($lang ? $lang . '/' : '') . 'uniform-contact');
 $form = new \Uniform\Form();
 $showForm = !$form->success();
+$captcha = \TearoomOne\UniformContactBlock\UniformContactUtils::captcha();
 ?>
 <div class="uniform-contact uniform-contact__theme--<?= option('tearoom1.uniform-contact-block.theme', 'bare') ?>">
 
@@ -99,6 +100,16 @@ $showForm = !$form->success();
             <?php endif ?>
         </div>
         <div class="uniform-contact__last_block">
+            <?php if ($captcha === 'altcha' && class_exists(\Akibeo\Altcha\Altcha::class)): ?>
+            <div class="uniform-contact__captcha uniform-contact__captcha--altcha">
+                <?= \Akibeo\Altcha\Altcha::instance()->render() ?>
+                <?php if (array_key_exists('altcha', $form->errors())): ?>
+                    <div class="uniform-contact__error-message uniform-contact__error-message--captcha">
+                        <?= implode('<br>', $form->errors()['altcha']) ?>
+                    </div>
+                <?php endif ?>
+            </div>
+            <?php elseif ($captcha === 'image'): ?>
             <?php if ($printLabels): ?>
                 <label for="captcha" class="uniform-contact__label">
                     <span class="uniform-contact__label-text"><?= $block->captchaLabel() ?></span>
@@ -136,6 +147,7 @@ $showForm = !$form->success();
                     <?php endif ?>
                 </div>
             </div>
+            <?php endif ?>
             <?php
             // add link to privacy policy
 
@@ -153,7 +165,7 @@ $showForm = !$form->success();
             <?php
             // Display any general errors not associated with specific fields
             $generalErrors = array_filter($form->errors(), function ($key) {
-                return !in_array($key, ['name', 'email', 'message', 'simple-captcha']);
+                return !in_array($key, ['name', 'email', 'message', 'simple-captcha', 'altcha']);
             }, ARRAY_FILTER_USE_KEY);
 
             if (count($generalErrors) > 0):

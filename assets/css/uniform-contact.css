@@ -215,6 +215,20 @@
     }
   }
 
+  /* ALTCHA: the widget at its own width, the message below it */
+  .uniform-contact__captcha--altcha {
+    flex-direction: column;
+    gap: calc(var(--cf-gap, var(--cf-default-gap)) / 2);
+  }
+
+  .uniform-contact__captcha--altcha altcha-widget {
+    width: 100%;
+    max-width: 20rem;
+    --altcha-color-base: transparent;
+    --altcha-color-base-content: currentColor;
+    --altcha-border-radius: var(--cf-border-radius, var(--cf-default-border-radius));
+  }
+
   .uniform-contact__captcha-answer {
     width: 100%;
     height: fit-content;

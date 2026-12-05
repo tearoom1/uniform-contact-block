@@ -2,7 +2,8 @@
 
 load([
     'TearoomOne\\UniformContactBlock\\ContactFormController' => 'src/ContactFormController.php',
-    'TearoomOne\\UniformContactBlock\\UniformContactUtils' => 'src/UniformContactUtils.php'
+    'TearoomOne\\UniformContactBlock\\UniformContactUtils' => 'src/UniformContactUtils.php',
+    'TearoomOne\\UniformContactBlock\\Guards\\AltchaGuard' => 'src/Guards/AltchaGuard.php'
 ], __DIR__);
 
 use TearoomOne\UniformContactBlock\ContactFormController;
@@ -23,6 +24,7 @@ Kirby::plugin('tearoom1/uniform-contact-block', [
         'emailEscapeHtml' => false,
         'confirmationEmail' => true,
         'theme' => '',
+        'captcha' => 'image', // 'image' (simple captcha), 'altcha' (needs akibeo/kirby-altcha) or false
     ],
     'blueprints' => [
         'blocks/uniform-contact' => __DIR__ . '/blueprints/blocks/uniform-contact.yml',
@@ -47,6 +49,9 @@ Kirby::plugin('tearoom1/uniform-contact-block', [
             'tearoom1.uniform-contact-block.subject' => 'New message from {name}',
             'tearoom1.uniform-contact-block.subject_submitter' => 'Thank you for your message!',
             'form-csrf-expired' => 'This form is not valid anymore,<br>please reload the page and try again.',
+            'tearoom1.uniform-contact-block.captchaSetup' => 'The form cannot be sent right now. Please try again later.',
+            'tearoom1.uniform-contact-block.altcha' => 'Please confirm that you are not a robot.',
+            'tearoom1.uniform-contact-block.altchaExpired' => 'The check has expired. Please confirm again that you are not a robot.',
         ],
         'de' => [
             'tearoom1.uniform-contact-block.title' => 'Kontakt Formular',
@@ -58,6 +63,9 @@ Kirby::plugin('tearoom1/uniform-contact-block', [
             'tearoom1.uniform-contact-block.subject' => 'Neue Nachricht von {name}',
             'tearoom1.uniform-contact-block.subject_submitter' => 'Danke für Deine Nachricht!',
             'form-csrf-expired' => 'Dieses Formular ist nicht mehr gültig,<br>bitte lade die Seite neu und versuche es nochmal.',
+            'tearoom1.uniform-contact-block.captchaSetup' => 'Das Formular kann gerade nicht gesendet werden. Bitte versuche es später noch einmal.',
+            'tearoom1.uniform-contact-block.altcha' => 'Bitte bestätige, dass du kein Roboter bist.',
+            'tearoom1.uniform-contact-block.altchaExpired' => 'Die Prüfung ist abgelaufen. Bitte bestätige noch einmal, dass du kein Roboter bist.',
         ],
     ],
     'routes' => [

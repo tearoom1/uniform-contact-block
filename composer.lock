@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e05c0286b0eaeca330480b6abd992d8a",
+    "content-hash": "b9ca51c6ae8f23c5637b2cab137e7f5d",
     "packages": [
         {
             "name": "getkirby/composer-installer",
@@ -407,6 +407,78 @@
         }
     ],
     "packages-dev": [
+        {
+            "name": "akibeo/kirby-altcha",
+            "version": "1.0.2",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/wdebusschere/kirby-altcha.git",
+                "reference": "15938c7822a9720134bb2b6559d55840c578f6ba"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/wdebusschere/kirby-altcha/zipball/15938c7822a9720134bb2b6559d55840c578f6ba",
+                "reference": "15938c7822a9720134bb2b6559d55840c578f6ba",
+                "shasum": ""
+            },
+            "require": {
+                "getkirby/composer-installer": "^1.2",
+                "php": ">=8.1"
+            },
+            "require-dev": {
+                "altcha-org/altcha": "^2.3",
+                "getkirby/cms": "^4.0 || ^5.0",
+                "phpunit/phpunit": "^10.5 || ^11.0"
+            },
+            "suggest": {
+                "ext-sodium": "Required for the ARGON2ID algorithm"
+            },
+            "type": "kirby-plugin",
+            "autoload": {
+                "files": [
+                    "src/helpers.php"
+                ],
+                "psr-4": {
+                    "Akibeo\\Altcha\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Wannes Debusschere",
+                    "email": "wannes@e-xperience.pt",
+                    "homepage": "https://e-xperience.pt"
+                }
+            ],
+            "description": "ALTCHA for Kirby CMS: self-hosted, cookieless proof-of-work captcha with a challenge route, payload verification and a CSP-friendly widget.",
+            "homepage": "https://github.com/wdebusschere/kirby-altcha",
+            "keywords": [
+                "ALTCHA",
+                "Forms",
+                "captcha",
+                "cookieless",
+                "kirby",
+                "kirby-plugin",
+                "privacy",
+                "proof-of-work",
+                "spam"
+            ],
+            "support": {
+                "issues": "https://github.com/wdebusschere/kirby-altcha/issues",
+                "source": "https://github.com/wdebusschere/kirby-altcha"
+            },
+            "funding": [
+                {
+                    "url": "https://e-xperience.pt",
+                    "type": "custom"
+                }
+            ],
+            "time": "2026-10-07T08:44:42+00:00",
+            "published-time": "2026-10-07T08:45:42+00:00"
+        },
         {
             "name": "christian-riesen/base32",
             "version": "1.6.0",

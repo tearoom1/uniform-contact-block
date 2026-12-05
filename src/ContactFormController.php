@@ -72,8 +72,19 @@ class ContactFormController
                 ->withoutRedirect();
         }
 
+        // A captcha that cannot run must not leave the form unprotected
+        if (($problem = UniformContactUtils::captchaProblem()) !== null) {
+            error_log('[uniform-contact-block] ' . $problem);
+
+            return [['captcha' => [option('debug') ? $problem : t('tearoom1.uniform-contact-block.captchaSetup')]], 500];
+        }
+
         if (!$bypassBaseChecks) {
-            $form->simplecaptchaGuard();
+            match (UniformContactUtils::captcha()) {
+                'image' => $form->simplecaptchaGuard(),
+                'altcha' => $form->guard(Guards\AltchaGuard::class),
+                default => null,
+            };
             $form->honeypotGuard();
         }
 

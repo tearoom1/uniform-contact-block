@@ -4,6 +4,44 @@ namespace TearoomOne\UniformContactBlock;
 
 class UniformContactUtils
 {
+    /**
+     * The chosen captcha: 'image', 'altcha' or null when off
+     */
+    public static function captcha(): ?string
+    {
+        $captcha = option('tearoom1.uniform-contact-block.captcha', 'image');
+
+        return $captcha === false || $captcha === null || $captcha === '' ? null : (string)$captcha;
+    }
+
+    /**
+     * What is wrong with the captcha setup, so a form never runs unprotected
+     */
+    public static function captchaProblem(): ?string
+    {
+        return match (self::captcha()) {
+            null, 'image' => null,
+            'altcha' => self::altchaProblem(),
+            default => 'captcha must be "image", "altcha" or false, not "' . self::captcha() . '"',
+        };
+    }
+
+    /**
+     * akibeo/kirby-altcha must be installed and have a secret of 32 characters or more
+     */
+    protected static function altchaProblem(): ?string
+    {
+        if (class_exists(\Akibeo\Altcha\Altcha::class) === false) {
+            return 'captcha "altcha" needs the plugin akibeo/kirby-altcha: composer require akibeo/kirby-altcha';
+        }
+
+        $secret = \Akibeo\Altcha\Altcha::instance()->option('secret', '');
+
+        return strlen(trim(is_string($secret) ? $secret : '')) < 32
+            ? 'captcha "altcha" needs a secret of at least 32 characters in the option akibeo.altcha.secret'
+            : null;
+    }
+
     static function printAsset($page, $assetType): void
     {
         if (!option('tearoom1.uniform-contact-block.enabled', true)) {

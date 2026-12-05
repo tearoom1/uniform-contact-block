@@ -29,6 +29,9 @@
     "refbw/uniform-simple-captcha": "^2.1",
     "tearoom1/uniform-spam-words": "^1.0"
   },
+  "suggest": {
+    "akibeo/kirby-altcha": "For the option 'captcha' => 'altcha': a captcha the browser solves by itself"
+  },
   "conflict": {
     "getkirby/cms": "<4.0"
   },
@@ -39,7 +42,8 @@
   },
   "require-dev": {
     "getkirby/cms": "^4.0 || ^5.0 || ^6.0",
-    "phpunit/phpunit": "^11.0"
+    "phpunit/phpunit": "^11.0",
+    "akibeo/kirby-altcha": "^1.0"
   },
   "autoload-dev": {
     "psr-4": {

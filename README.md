@@ -4,7 +4,7 @@ This plugin implements a contact form block using Martin Zurowietz' [
 `kirby-uniform`](https://github.com/mzur/kirby-uniform) plugin for Kirby.
 The block can be easly added to your blueprints and is fully configurable.
 
-It comes with a simple captcha guard and a spam word guard to prevent spam submissions.
+It comes with a captcha (an image to type, or [ALTCHA](https://github.com/wdebusschere/kirby-altcha), which the browser solves by itself) and a spam word guard to prevent spam submissions.
 It also has the uniform honeypot and honeytime guards enabled by default.
 
 The panel block allows adjustments of the labels of the form.
@@ -62,7 +62,8 @@ git submodule add https://github.com/tearoom1/uniform-contact-block.git site/plu
 
 - [Kirby](https://getkirby.com)
 - [Kirby Uniform](https://github.com/mzur/kirby-uniform)
-- [Uniform Simple Captcha](https://codeberg.org/refbw/uniform-simple-captcha)
+- [Uniform Simple Captcha](https://codeberg.org/refbw/uniform-simple-captcha) for the image captcha (default)
+- [Kirby ALTCHA](https://github.com/wdebusschere/kirby-altcha) for `'captcha' => 'altcha'`: `composer require akibeo/kirby-altcha`, plus a secret of at least 32 characters in `'akibeo.altcha' => ['secret' => '…']`
 - [Uniform Spam Words](https://github.com/tearoom1/uniform-spam-words)
 
 > Note: Check the corresponding documentation for further information and required configuration.
@@ -119,6 +120,7 @@ return [
         'emailEscapeHtml' => false,
         'confirmationEmail' => true,
         'theme' => 'basic', // default no theme, use 'basic' for a default theme
+        'captcha' => 'image', // 'image' (default), 'altcha' or false
     ],
     'uniform.honeytime' => [
         'key' => 'base64:your-key-here',
@@ -145,6 +147,7 @@ return [
 | `emailEscapeHtml`     | `false`                    | Escape submitted form values before passing them to Uniform email bodies/templates |
 | `confirmationEmail`   | `true`                     | Send a confirmation email to the submitter. Disable it to prevent the form from being used to send emails to arbitrary addresses. The name in the confirmation is cleaned (no links, email addresses or markup, at most 50 characters); the mail to you keeps the name as entered |
 | `theme`               |                            | Set to 'basic' for some basic styling                                   |
+| `captcha`             | `'image'`                  | `'image'`: a picture with characters to type (Uniform Simple Captcha). `'altcha'`: the visitor's browser solves a proof-of-work task, nothing to type, needs JavaScript and the plugin [akibeo/kirby-altcha](https://github.com/wdebusschere/kirby-altcha) with its `secret` (on single-language sites also `akibeo.altcha.language` for the widget's language). `false`: no captcha, only honeypot, honeytime and spam words. If the chosen captcha's package (or the ALTCHA secret) is missing, every message is refused with an error, so the form never runs unprotected |
 
 The option `alwaysIncludeAssets` determines whether the `uniform-contact/js` and `uniform-contact/css` snippets are
 always printing the assets or only if the block is present on the page.
